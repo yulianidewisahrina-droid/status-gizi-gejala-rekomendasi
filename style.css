@@ -1,0 +1,211 @@
+:root{
+  --paper:#F5F1E8;
+  --paper-line:#DCD3BE;
+  --card:#FBF9F3;
+  --ink:#20281F;
+  --ink-soft:#5B6459;
+  --sage:#5E7F55;
+  --sage-deep:#3F5B39;
+  --navy:#2C4356;
+  --coral:#B84B36;
+  --amber:#C79A4B;
+  --teal:#3F7286;
+  --wine:#7A3B4A;
+  --line:#CFC6AE;
+  --radius:2px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background-color:var(--paper);
+  background-image:
+    repeating-linear-gradient(0deg, var(--paper-line) 0px, var(--paper-line) 1px, transparent 1px, transparent 28px),
+    repeating-linear-gradient(90deg, var(--paper-line) 0px, var(--paper-line) 1px, transparent 1px, transparent 28px);
+  background-attachment:fixed;
+  color:var(--ink);
+  font-family:'IBM Plex Sans', sans-serif;
+  line-height:1.5;
+}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px 80px;}
+
+/* ---------- Header ---------- */
+header.topbar{
+  padding:56px 0 36px;
+  border-bottom:2px solid var(--ink);
+  margin-bottom:8px;
+}
+.eyebrow{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:12px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--sage-deep);
+  font-weight:600;
+  display:inline-block;
+  padding:4px 10px;
+  border:1px solid var(--sage-deep);
+  border-radius:20px;
+  margin-bottom:18px;
+}
+h1{
+  font-family:'Fraunces', serif;
+  font-weight:600;
+  font-size:clamp(34px,5vw,56px);
+  line-height:1.05;
+  margin:0 0 14px;
+  letter-spacing:-0.01em;
+}
+h1 em{font-style:italic;font-weight:500;color:var(--sage-deep);}
+header .sub{max-width:680px;font-size:16.5px;color:var(--ink-soft);margin:0;}
+header .sub b{color:var(--ink);font-weight:600;}
+
+/* ---------- Module divider (pengganti tab, dua modul tampil menerus) ---------- */
+.module-divider{
+  display:flex; align-items:center; gap:16px;
+  margin:44px 0 30px; padding-bottom:16px;
+  border-bottom:2px solid var(--ink);
+}
+.module-divider:first-child{margin-top:0;}
+.module-letter{
+  font-family:'Fraunces', serif; font-weight:700; font-size:26px; line-height:1;
+  color:var(--paper); background:var(--sage-deep);
+  width:44px; height:44px; flex-shrink:0;
+  display:flex; align-items:center; justify-content:center;
+  border-radius:50%;
+}
+.module-title{font-family:'Fraunces', serif; font-weight:600; font-size:26px; margin:0;}
+.module-desc{margin:2px 0 0; font-size:13px; color:var(--ink-soft); font-family:'IBM Plex Mono', monospace;}
+
+/* ---------- Stages ---------- */
+.stage{margin-bottom:52px;}
+.stage-head{display:flex;align-items:baseline;gap:14px;margin-bottom:20px;border-bottom:1px solid var(--line);padding-bottom:12px;}
+.stage-num{
+  font-family:'IBM Plex Mono', monospace;font-size:13px;font-weight:600;color:var(--paper);
+  background:var(--sage-deep);padding:4px 9px;border-radius:20px;letter-spacing:.04em;
+}
+.stage-head h2{font-family:'Fraunces', serif;font-weight:600;font-size:24px;margin:0;}
+.stage-head p{margin:0;font-size:13.5px;color:var(--ink-soft);}
+
+.grid-2{display:grid; grid-template-columns: 1fr 1.35fr; gap:26px;}
+@media (max-width:880px){ .grid-2{grid-template-columns:1fr;} }
+
+.card{background:var(--card);border:1.5px solid var(--ink);border-radius:var(--radius);padding:22px 24px;}
+.card h3{font-family:'IBM Plex Sans';font-size:13px;text-transform:uppercase;letter-spacing:.08em;font-weight:600;color:var(--ink-soft);margin:0 0 16px;}
+
+/* ---------- Form ---------- */
+.field{margin-bottom:14px;}
+.field label{display:block;font-size:12.5px;font-weight:600;color:var(--ink-soft);margin-bottom:5px;}
+.field .hint{font-weight:400; color:#8A8171; font-size:11.5px;}
+.field input{
+  width:100%;font-family:'IBM Plex Mono', monospace;font-size:16px;padding:10px 12px;
+  border:1.5px solid var(--ink);border-radius:var(--radius);background:#fff;color:var(--ink);
+}
+.field input:focus{outline:2px solid var(--sage); outline-offset:1px;}
+.row2{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+
+.result-line{
+  margin-top:18px;padding:14px 16px;background:rgba(94,127,85,.09);
+  border:1px dashed var(--sage-deep);border-radius:var(--radius);
+  font-family:'IBM Plex Mono', monospace;font-size:14px;
+}
+.result-line b{color:var(--sage-deep); font-size:17px;}
+
+.presets{display:flex; gap:8px; flex-wrap:wrap; margin-top:14px;}
+.preset-btn{
+  font-family:'IBM Plex Mono', monospace;font-size:11.5px;background:transparent;
+  border:1px solid var(--ink-soft);color:var(--ink-soft);padding:6px 10px;border-radius:20px;cursor:pointer;
+}
+.preset-btn:hover{background:var(--ink); color:var(--paper); border-color:var(--ink);}
+
+/* ---------- Charts ---------- */
+svg.chart{width:100%; height:auto; display:block;}
+.axis-line{stroke:var(--ink); stroke-width:1.2;}
+.tick-label{font-family:'IBM Plex Mono', monospace; font-size:10.5px; fill:var(--ink-soft);}
+.mf-curve{fill:none; stroke-width:2.2;}
+.marker-line{stroke:var(--ink); stroke-width:1.4; stroke-dasharray:4 3;}
+.legend{display:flex; flex-wrap:wrap; gap:10px 18px; margin-top:14px;}
+.legend-item{display:flex; align-items:center; gap:7px; font-size:12px; font-family:'IBM Plex Mono',monospace;}
+.legend-dot{width:10px; height:10px; border-radius:50%; flex-shrink:0;}
+.legend-item .deg{color:var(--ink-soft);}
+.legend-item.on{font-weight:600;}
+
+/* ---------- Rule table ---------- */
+table.rules{width:100%; border-collapse:collapse; font-size:13.5px;}
+table.rules th{
+  text-align:left; font-family:'IBM Plex Mono',monospace; font-size:11px;
+  text-transform:uppercase; letter-spacing:.06em; color:var(--ink-soft);
+  padding:6px 8px; border-bottom:1.5px solid var(--ink);
+}
+table.rules td{padding:10px 8px; border-bottom:1px solid var(--line); vertical-align:middle;}
+table.rules tr.fired td{background:rgba(94,127,85,.08);}
+.rule-id{font-family:'IBM Plex Mono',monospace; color:var(--ink-soft); font-size:12px;}
+.strength-bar{background:#E7E0CC; border-radius:20px; height:8px; width:100px; overflow:hidden; position:relative;}
+.strength-fill{height:100%; border-radius:20px;}
+.alpha-val{font-family:'IBM Plex Mono',monospace; font-size:12.5px; font-weight:600; margin-left:8px;}
+
+/* ---------- Gauge ---------- */
+.gauge-wrap{display:flex; flex-direction:column; align-items:center; text-align:center;}
+.gauge-readout{margin-top:-18px;}
+.gauge-score{font-family:'Fraunces',serif; font-weight:700; font-size:44px; line-height:1;}
+.gauge-label{
+  font-family:'IBM Plex Mono',monospace; font-size:13px; letter-spacing:.05em;
+  text-transform:uppercase; font-weight:600; margin-top:4px; padding:5px 14px;
+  border-radius:20px; display:inline-block;
+}
+.needle{transition:transform .5s cubic-bezier(.4,1.4,.4,1); transform-origin:center;}
+@media (prefers-reduced-motion:reduce){.needle{transition:none;}}
+
+/* ---------- Modul Gejala ---------- */
+.gejala-group{margin-bottom:22px;}
+.gejala-group h4{
+  font-family:'IBM Plex Mono',monospace; font-size:11.5px; text-transform:uppercase; letter-spacing:.07em;
+  color:var(--sage-deep); margin:0 0 10px; border-bottom:1px solid var(--line); padding-bottom:6px;
+}
+.gejala-grid{display:grid; grid-template-columns:1fr 1fr; gap:4px 14px; max-height:420px; overflow-y:auto; padding-right:6px;}
+@media (max-width:600px){ .gejala-grid{grid-template-columns:1fr;} }
+.gejala-item{display:flex; align-items:flex-start; gap:8px; font-size:12.8px; padding:5px 0; border-bottom:1px dotted var(--line);}
+.gejala-item input{margin-top:3px; flex-shrink:0; accent-color:var(--sage-deep); width:15px; height:15px; cursor:pointer;}
+.gejala-item label{cursor:pointer; flex:1;}
+.gejala-item .code{font-family:'IBM Plex Mono',monospace; color:var(--ink-soft); font-size:11px; margin-right:4px;}
+.gejala-actions{display:flex; gap:8px; margin-top:14px;}
+
+.diag-list{display:flex; flex-direction:column; gap:8px; max-height:520px; overflow-y:auto; padding-right:6px;}
+.diag-card{
+  border:1.5px solid var(--line); border-radius:var(--radius); padding:12px 14px; cursor:pointer;
+  background:#fff; transition:border-color .15s ease, background .15s ease;
+}
+.diag-card:hover{border-color:var(--ink);}
+.diag-card.selected{border-color:var(--ink); background:rgba(94,127,85,.07); box-shadow:3px 3px 0 var(--sage);}
+.diag-top{display:flex; justify-content:space-between; align-items:baseline; gap:10px;}
+.diag-top .pid{font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--ink-soft);}
+.diag-top .pname{font-weight:600; font-size:14px; flex:1;}
+.diag-score{font-family:'IBM Plex Mono',monospace; font-weight:700; font-size:15px;}
+.diag-meta{font-size:11.5px; color:var(--ink-soft); margin-top:3px; font-family:'IBM Plex Mono',monospace;}
+.diag-bar{background:#E7E0CC; border-radius:20px; height:6px; overflow:hidden; margin-top:8px;}
+.diag-bar-fill{height:100%; border-radius:20px;}
+.diag-badge{
+  font-family:'IBM Plex Mono',monospace; font-size:10px; text-transform:uppercase; letter-spacing:.05em;
+  padding:2px 8px; border-radius:20px; color:#fff; font-weight:600; white-space:nowrap;
+}
+
+footer{margin-top:60px;padding-top:24px;border-top:1.5px solid var(--ink);font-size:12.5px;color:var(--ink-soft);}
+footer b{color:var(--ink);}
+
+/* ---------- Modul C · Ringkasan & Rekomendasi ---------- */
+.rekom-summary{display:flex; flex-wrap:wrap; gap:14px; margin-bottom:22px; padding-bottom:20px; border-bottom:1.5px dashed var(--line);}
+.rekom-chip{flex:1; min-width:220px; display:flex; flex-direction:column; gap:6px;}
+.rekom-chip-label{font-family:'IBM Plex Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:.07em; color:var(--ink-soft);}
+.rekom-chip-value{display:inline-block; width:fit-content; font-weight:700; font-size:16px; color:#fff; padding:4px 12px; border-radius:20px;}
+.rekom-chip-sub{font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--ink-soft);}
+.rekom-chip-tags{display:flex; flex-wrap:wrap; gap:6px; margin-top:2px;}
+.rekom-tag{font-family:'IBM Plex Mono',monospace; font-size:11.5px; font-weight:600; padding:3px 10px; border-radius:20px; border:1.5px solid; background:#fff;}
+
+.rekom-list{display:flex; flex-direction:column; gap:18px;}
+.rekom-group h4{margin:0 0 8px; font-size:14px; font-weight:600;}
+.rekom-group ul{margin:0; padding-left:20px; font-size:13.5px; color:var(--ink); line-height:1.55;}
+.rekom-group ul li{margin-bottom:6px;}
+.rekom-group ul li b{color:var(--sage-deep);}
+.rekom-warn{background:rgba(184,75,54,.08); border:1.5px solid var(--coral); border-radius:var(--radius); padding:10px 14px; font-size:13.5px; color:var(--ink); margin:0;}
+.rekom-muted{color:var(--ink-soft); font-size:13.5px; margin:0;}
+.rekom-disclaimer{margin-top:20px; padding-top:14px; border-top:1px solid var(--line); font-size:11.5px; color:var(--ink-soft); font-style:italic;}

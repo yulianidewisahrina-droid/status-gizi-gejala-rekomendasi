@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistem Pakar Fuzzy Mamdani · Status Gizi & Gejala Defisiensi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="topbar">
+    <span class="eyebrow">Fuzzy Inference System · Metode Mamdani</span>
+    <h1>Sistem Pakar <em>Status Gizi</em><br>& Gejala Defisiensi</h1>
+    <p class="sub">Klasifikasi status gizi dewasa dan defisiensi nutrisi dilakukan lewat inferensi fuzzy, bukan forward chaining — nilai/gejala dihitung otomatis lalu difuzzifikasi, dievaluasi terhadap basis aturan, dan didefuzzifikasi menjadi satu skor akhir. Mengacu pada <b>Standar Antropometri WHO</b>, <b>PMK No. 2 Tahun 2020</b>, dan basis aturan defisiensi vitamin/gizi buruk.</p>
+  </header>
+
+  <main>
+    <!-- ================= MODUL A · STATUS GIZI DEWASA (IMT) ================= -->
+    <section id="panel-imt">
+
+      <div class="module-divider">
+        <span class="module-letter">A</span>
+        <div>
+          <h2 class="module-title">Status Gizi Dewasa</h2>
+          <p class="module-desc">Indeks Massa Tubuh (IMT) · Fuzzy Mamdani</p>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div class="stage-head">
+          <span class="stage-num">01</span>
+          <div>
+            <h2>Fuzzifikasi</h2>
+            <p>Berat &amp; tinggi badan dihitung menjadi IMT, lalu dipetakan ke derajat keanggotaan tiap himpunan fuzzy.</p>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Data Antropometri</h3>
+            <div class="row2">
+              <div class="field">
+                <label>Berat Badan (kg)</label>
+                <input type="number" id="imt-bb" value="52" step="0.1" min="10" max="250">
+              </div>
+              <div class="field">
+                <label>Tinggi Badan (cm)</label>
+                <input type="number" id="imt-tb" value="158" step="0.1" min="80" max="230">
+              </div>
+            </div>
+            <div class="result-line">IMT = BB / (TB)² = <b id="imt-value">—</b></div>
+            <div class="presets">
+              <button class="preset-btn" data-imt-preset="45,160">Contoh: kurus</button>
+              <button class="preset-btn" data-imt-preset="55,158">Contoh: normal</button>
+              <button class="preset-btn" data-imt-preset="66,158">Contoh: gemuk ringan</button>
+              <button class="preset-btn" data-imt-preset="85,158">Contoh: obesitas</button>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Kurva Keanggotaan · Variabel IMT</h3>
+            <svg id="imt-chart" class="chart" viewBox="0 0 640 240"></svg>
+            <div class="legend" id="imt-legend"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div class="stage-head">
+          <span class="stage-num">02</span>
+          <div>
+            <h2>Inferensi</h2>
+            <p>Setiap aturan dievaluasi; derajat keanggotaan input menjadi kekuatan aktivasi (α-predikat) aturan.</p>
+          </div>
+        </div>
+        <div class="card">
+          <table class="rules" id="imt-rules">
+            <thead><tr><th style="width:60px">Rule</th><th>Premis</th><th>Konsekuen</th><th style="width:190px">α-predikat</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div class="stage-head">
+          <span class="stage-num">03</span>
+          <div>
+            <h2>Defuzzifikasi</h2>
+            <p>Seluruh output aturan diagregasi (max) lalu ditegaskan menjadi satu nilai crisp dengan metode centroid.</p>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Daerah Hasil Agregasi</h3>
+            <svg id="imt-out-chart" class="chart" viewBox="0 0 640 240"></svg>
+          </div>
+          <div class="card gauge-wrap">
+            <h3 style="align-self:flex-start;">Skor Status Gizi</h3>
+            <svg id="imt-gauge" viewBox="0 0 400 230" style="width:100%; max-width:340px;"></svg>
+            <div class="gauge-readout">
+              <div class="gauge-score" id="imt-score">—</div>
+              <div class="gauge-label" id="imt-label">—</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ================= MODUL B · GEJALA & DEFISIENSI ================= -->
+    <section id="panel-gejala">
+
+      <div class="module-divider">
+        <span class="module-letter">B</span>
+        <div>
+          <h2 class="module-title">Gejala & Defisiensi</h2>
+          <p class="module-desc">Gejala klinis G01–G39 · Fuzzy Mamdani</p>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div class="stage-head">
+          <span class="stage-num">01</span>
+          <div>
+            <h2>Input Gejala</h2>
+            <p>Centang gejala klinis &amp; parameter antropometri yang dialami. Rasio kecocokan tiap aturan (Pxx) dihitung otomatis dan difuzzifikasi (bukan AND biner mati) sehingga gejala parsial tetap berkontribusi pada skor.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="gejala-group">
+            <h4>A. Gejala Fisik (G01–G33)</h4>
+            <div class="gejala-grid" id="gejala-fisik-grid"></div>
+          </div>
+          <div class="gejala-group">
+            <h4>B. Parameter Antropometri Klinis PMK 2/2020 (G34–G39)</h4>
+            <div class="gejala-grid" id="gejala-antro-grid"></div>
+          </div>
+          <p style="font-size:11.5px; color:var(--ink-soft); margin-top:4px;">Catatan: kategori IMT kontinu (G40–G44) sudah dihitung otomatis pada bagian <b>A. Status Gizi Dewasa</b> di atas, sehingga tidak dicentang manual di sini.</p>
+          <div class="gejala-actions">
+            <button class="preset-btn" id="gj-sample">Contoh: gejala Vitamin A</button>
+            <button class="preset-btn" id="gj-reset">Reset semua centang</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div class="stage-head">
+          <span class="stage-num">02</span>
+          <div>
+            <h2>Peringkat Diagnosa</h2>
+            <p>Ke-14 aturan (P01–P14) diurutkan berdasarkan skor kemungkinan hasil Mamdani. Klik salah satu kartu untuk melihat rinciannya.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="diag-list" id="diag-list"></div>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div class="stage-head">
+          <span class="stage-num">03</span>
+          <div>
+            <h2>Rincian Inferensi</h2>
+            <p id="gj-detail-title" style="font-family:'IBM Plex Mono',monospace; font-weight:600; color:var(--ink);">—</p>
+          </div>
+        </div>
+        <p id="gj-detail-meta" style="font-size:12.5px; color:var(--ink-soft); margin:-10px 0 18px;">—</p>
+
+        <div class="grid-2" style="margin-bottom:22px;">
+          <div class="card">
+            <h3>Fuzzifikasi · Tingkat Kecocokan Gejala</h3>
+            <svg id="gj-chart" class="chart" viewBox="0 0 640 240"></svg>
+            <div class="legend" id="gj-legend"></div>
+          </div>
+          <div class="card">
+            <h3>Inferensi · Basis Aturan</h3>
+            <table class="rules" id="gj-rules">
+              <thead><tr><th style="width:60px">Rule</th><th>Premis</th><th>Konsekuen</th><th style="width:190px">α-predikat</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Defuzzifikasi · Daerah Hasil Agregasi</h3>
+            <svg id="gj-out-chart" class="chart" viewBox="0 0 640 240"></svg>
+          </div>
+          <div class="card gauge-wrap">
+            <h3 style="align-self:flex-start;">Skor Kemungkinan Diagnosa</h3>
+            <svg id="gj-gauge" viewBox="0 0 400 230" style="width:100%; max-width:340px;"></svg>
+            <div class="gauge-readout">
+              <div class="gauge-score" id="gj-score">—</div>
+              <div class="gauge-label" id="gj-label">—</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ================= MODUL C · RINGKASAN & REKOMENDASI GABUNGAN ================= -->
+    <section id="panel-rekom">
+
+      <div class="module-divider">
+        <span class="module-letter">C</span>
+        <div>
+          <h2 class="module-title">Ringkasan & Rekomendasi</h2>
+          <p class="module-desc">Gabungan Status Gizi (IMT) + Gejala Dominan → Saran Tindak Lanjut</p>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div class="stage-head">
+          <span class="stage-num">04</span>
+          <div>
+            <h2>Rekomendasi Terpadu</h2>
+            <p>Skor status gizi dari Modul A digabung dengan diagnosa gejala berskor tertinggi dari Modul B untuk menghasilkan satu saran tindak lanjut yang konsisten, lengkap dengan info sumber makanan &amp; anjuran konsumsi bila relevan.</p>
+          </div>
+        </div>
+        <div class="card" id="rekom-box">
+          <!-- diisi otomatis oleh module-rekomendasi.js -->
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <footer>
+    <p><b>Catatan metodologis.</b> Sistem ini menggunakan logika <b>Fuzzy Mamdani</b> (fuzzifikasi → basis aturan → implikasi min → agregasi max → defuzzifikasi centroid), berbeda dari sistem berbasis <i>forward chaining</i> yang mencocokkan gejala biner satu per satu. Batas himpunan fuzzy IMT (17 / 18,5 / 25 / 27) diselaraskan dengan ambang PMK No. 2/2020 namun dibuat landai agar transisi antar kategori tidak patah. Pada modul Gejala &amp; Defisiensi, setiap aturan AND (Rule 1–14) diperlakukan sebagai rasio kecocokan gejala yang difuzzifikasi (Rendah/Sedang/Tinggi) sehingga kecocokan sebagian tetap terukur. Alat ini bersifat edukatif — bukan pengganti diagnosis tenaga gizi/kesehatan.</p>
+  </footer>
+</div>
+
+<script src="fuzzy-core.js"></script>
+<script src="data.js"></script>
+<script src="module-imt.js"></script>
+<script src="module-gejala.js"></script>
+<script src="module-rekomendasi.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
